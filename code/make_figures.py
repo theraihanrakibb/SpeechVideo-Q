@@ -4,6 +4,9 @@ Every figure is produced directly from the tables in the paper (main text +
 appendix), so the plots stay in sync with the reported numbers. Run:
 
     python code/make_figures.py
+
+The style follows tight academic plotting conventions (high DPI, serif type,
+subtle y-grid, hatched "ours" bars so they read in grayscale).
 """
 
 from __future__ import annotations
@@ -19,17 +22,27 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 OUT = Path(__file__).resolve().parents[1] / "images"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# Consistent palette.
-C_BASE = "#4c72b0"   # BF16 / baselines
-C_OURS = "#dd8452"   # NVFP4-DiT (ours)
-C_GRID = "#dddddd"
+# ---- Palette ---------------------------------------------------------------- #
+C_BASE = "#5B7DA6"   # BF16 / baselines (muted steel blue)
+C_OURS = "#E07B39"   # NVFP4-DiT (ours, warm orange)
+C_GRID = "#E2E2E2"
+C_RED  = "#C0392B"
+
 plt.rcParams.update({
-    "figure.dpi": 130,
-    "savefig.dpi": 130,
-    "font.size": 10,
-    "axes.grid": True,
-    "grid.color": C_GRID,
-    "grid.alpha": 0.6,
+    "figure.dpi": 200,
+    "savefig.dpi": 200,
+    "font.family": "serif",
+    "font.serif": ["DejaVu Serif", "Times New Roman", "Times"],
+    "font.size": 11,
+    "axes.titlesize": 11.5,
+    "axes.titleweight": "bold",
+    "axes.labelsize": 11,
+    "xtick.labelsize": 9.5,
+    "ytick.labelsize": 9.5,
+    "legend.fontsize": 9,
+    "figure.titlesize": 13,
+    "figure.titleweight": "bold",
+    "axes.grid": False,
     "axes.axisbelow": True,
     "figure.autolayout": False,
 })
@@ -40,6 +53,72 @@ def _save(fig, name: str) -> None:
     fig.savefig(OUT / name, bbox_inches="tight")
     plt.close(fig)
     print("wrote", name)
+
+
+def _finalize(ax, ylabel=None, xlabel=None, grid=True):
+    if grid:
+        ax.grid(axis="y", color=C_GRID, alpha=1.0, lw=0.8, zorder=0)
+    ax.set_axisbelow(True)
+    for spine in ("top", "right"):
+        ax.spines[spine].set_visible(False)
+    ax.tick_params(direction="out", length=3.5, width=0.8)
+    if ylabel:
+        ax.set_ylabel(ylabel)
+    if xlabel:
+        ax.set_xlabel(xlabel)
+
+
+def _bars(ax, labels, values, fmt="{:.1f}", colors=None, yerr=None, ypad=0.14):
+    x = np.arange(len(labels))
+    if colors is None:
+        colors = [C_BASE] * len(values)
+        colors[-1] = C_OURS
+    bars = ax.bar(x, values, color=colors, edgecolor="black", linewidth=0.7,
+                  yerr=yerr, capsize=3 if yerr is not None else 0, zorder=3)
+    for i, b in enumerate(bars):
+        if i == len(values) - 1:
+            b.set_hatch("//")
+    if yerr is not None:
+        yerr = np.asarray(yerr)
+        vtop = float(np.max(np.asarray(values) + yerr))
+    else:
+        vtop = float(np.max(values))
+    top = vtop * (1 + ypad)
+    for i, v in enumerate(values):
+        off = top * 0.015 + (yerr[i] if yerr is not None else 0)
+        ax.text(i, v + off, fmt.format(v), ha="center", va="bottom",
+                fontsize=7.5, zorder=5)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=9.5)
+    ax.set_ylim(0, top)
+    _finalize(ax)
+    return bars
+
+
+def _grouped(ax, labels, values_list, series_labels, colors_list,
+             hatches_list=None, fmt="{:.1f}", ypad=0.17):
+    x = np.arange(len(labels))
+    n = len(values_list)
+    w = 0.8 / n
+    vmax = max(float(np.max(v)) for v in values_list)
+    top = vmax * (1 + ypad)
+    for j, (vals, col, sl) in enumerate(
+            zip(values_list, colors_list, hatches_list or [None] * n)):
+        offset = (j - (n - 1) / 2) * w
+        bars_j = ax.bar(x + offset, vals, w, label=sl, color=col,
+                        edgecolor="black", linewidth=0.7, zorder=3)
+        if hatches_list and hatches_list[j]:
+            for b in bars_j:
+                b.set_hatch(hatches_list[j])
+        for i, v in enumerate(vals):
+            ax.text(x[i] + offset, v + top * 0.015, fmt.format(v),
+                    ha="center", va="bottom", fontsize=7)
+    ax.set_ylim(0, top)
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=9.5)
+    ax.legend(fontsize=8.5, frameon=False, loc="best")
+    _finalize(ax)
+    return bars_j
 
 
 # --------------------------------------------------------------------------- #
@@ -121,25 +200,30 @@ def fp4_levels() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
     mags = [0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0]
     levels = sorted([-m for m in mags] + [0.0] + mags)
-    ax1.stem(levels, np.ones(len(levels)), basefmt=" ")
+    ax1.stem(levels, np.ones(len(levels)), basefmt=" ", linefmt="-",
+             markerfmt="o", label="representable levels")
     ax1.set_title("NVFP4 (E2M1) representable levels")
     ax1.set_xlabel("value (in units of block scale s)")
     ax1.set_yticks([])
-    ax1.axvline(-6, color="r", ls="--", lw=0.8); ax1.axvline(6, color="r", ls="--", lw=0.8)
-    ax1.text(-6, 1.02, "clip -6", color="r", fontsize=8, ha="center")
-    ax1.text(6, 1.02, "clip +6", color="r", fontsize=8, ha="center")
+    ax1.set_ylim(0, 1.18)
+    ax1.axvline(-6, color=C_RED, ls="--", lw=1.0)
+    ax1.axvline(6, color=C_RED, ls="--", lw=1.0)
+    ax1.text(-6, 1.05, "clip -6", color=C_RED, fontsize=8, ha="center")
+    ax1.text(6, 1.05, "clip +6", color=C_RED, fontsize=8, ha="center")
+    _finalize(ax1, grid=False)
 
-    # block scaling illustration
     x = np.linspace(-1, 1, 200)
     y = np.tanh(3 * x)
-    ax2.plot(x, y, color="#888", lw=1.2, label="original block")
+    ax2.plot(x, y, color="#888888", lw=1.4, label="original block")
     amax = 0.9
     s = amax / 6.0
     q = np.clip(np.round(y / s / 0.5) * 0.5 * s, -6 * s, 6 * s)
-    ax2.step(x, q, color=C_OURS, lw=1.6, where="mid", label="FP4-quantized (s = amax/6)")
+    ax2.step(x, q, color=C_OURS, lw=1.8, where="mid",
+             label="FP4-quantized (s = amax/6)")
     ax2.set_title("Block-scaled FP4 fake quantization (STE)")
     ax2.set_xlabel("element index (block of 64)")
-    ax2.legend(fontsize=8)
+    _finalize(ax2)
+    ax2.legend(fontsize=8, frameon=False, loc="lower right")
     _save(fig, "fp4_quantization.png")
 
 
@@ -152,15 +236,15 @@ def main_results() -> None:
     sync = [0.892, 0.885, 0.871, 0.723, 0.886]
     clip = [0.312, 0.308, 0.301, 0.241, 0.309]
     lpips = [0.087, 0.089, 0.094, 0.156, 0.088]
-    fig, axes = plt.subplots(1, 4, figsize=(13, 3.4))
-    titles = ["FVD (lower better)", "SyncNet (higher better)", "CLIP-T (higher better)", "LPIPS (lower better)"]
-    data = [fvd, sync, clip, lpips]
-    for ax, t, d in zip(axes, titles, data):
-        colors = [C_BASE] * 4 + [C_OURS]
-        ax.bar(methods, d, color=colors)
-        ax.set_title(t, fontsize=9)
-        ax.tick_params(axis="x", labelsize=7)
-    fig.suptitle("Table II - Quality comparison on WebVid-10M", fontsize=11, weight="bold")
+    fig, axes = plt.subplots(1, 4, figsize=(13.5, 4.2))
+    specs = [("FVD (lower better)", fvd, "{:.1f}"),
+             ("SyncNet (higher better)", sync, "{:.3f}"),
+             ("CLIP-T (higher better)", clip, "{:.3f}"),
+             ("LPIPS (lower better)", lpips, "{:.3f}")]
+    for ax, (t, d, fmt) in zip(axes, specs):
+        _bars(ax, methods, d, fmt=fmt)
+        ax.set_title(t)
+    fig.suptitle("Table II - Quality comparison on WebVid-10M", weight="bold")
     _save(fig, "main_results.png")
 
 
@@ -171,15 +255,14 @@ def architectures() -> None:
     models = ["DiT-S", "DiT-B", "DiT-L", "SVD"]
     fvd_b = [112.4, 98.3, 87.6, 82.1]; fvd_f = [113.8, 99.2, 88.9, 83.4]
     mem_b = [14.2, 28.5, 56.3, 42.1]; mem_f = [3.2, 6.8, 13.5, 10.1]
-    x = np.arange(len(models)); w = 0.38
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4))
-    ax1.bar(x - w/2, fvd_b, w, label="BF16", color=C_BASE)
-    ax1.bar(x + w/2, fvd_f, w, label="NVFP4-DiT", color=C_OURS)
-    ax1.set_xticks(x); ax1.set_xticklabels(models); ax1.set_title("FVD (lower better)"); ax1.legend()
-    ax2.bar(x - w/2, mem_b, w, label="BF16", color=C_BASE)
-    ax2.bar(x + w/2, mem_f, w, label="NVFP4-DiT", color=C_OURS)
-    ax2.set_xticks(x); ax2.set_xticklabels(models); ax2.set_title("Memory (GB) - 76.3% avg reduction"); ax2.legend()
-    fig.suptitle("Table III - Quality & memory across architectures", fontsize=11, weight="bold")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    _grouped(ax1, models, [fvd_b, fvd_f], ["BF16", "NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.1f}")
+    ax1.set_title("FVD (lower better)")
+    _grouped(ax2, models, [mem_b, mem_f], ["BF16", "NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.1f}")
+    ax2.set_title("Memory (GB) - 76.3% avg reduction")
+    fig.suptitle("Table III - Quality & memory across architectures", weight="bold")
     _save(fig, "quality_architectures.png")
 
 
@@ -192,15 +275,15 @@ def inference_perf() -> None:
     latency = [101.2, 46.8, 43.6, 29.8]
     memory = [28.5, 14.3, 12.1, 6.8]
     energy = [892, 412, 384, 285]
-    fig, axes = plt.subplots(2, 2, figsize=(11, 6.5))
-    items = [("Throughput (videos/s, higher better)", throughput),
-             ("Latency (ms/frame, lower better)", latency),
-             ("Memory (GB, lower better)", memory),
-             ("Energy (J/video, lower better)", energy)]
-    for ax, (t, d) in zip(axes.flat, items):
-        colors = [C_BASE]*3 + [C_OURS]
-        ax.bar(methods, d, color=colors); ax.set_title(t, fontsize=9)
-    fig.suptitle("Table IV - Inference performance (batch=4, 32 frames)", fontsize=11, weight="bold")
+    fig, axes = plt.subplots(2, 2, figsize=(11, 6.6))
+    specs = [("Throughput (videos/s, higher better)", throughput, "{:.2f}"),
+             ("Latency (ms/frame, lower better)", latency, "{:.1f}"),
+             ("Memory (GB, lower better)", memory, "{:.1f}"),
+             ("Energy (J/video, lower better)", energy, "{:.0f}")]
+    for ax, (t, d, fmt) in zip(axes.flat, specs):
+        _bars(ax, methods, d, fmt=fmt)
+        ax.set_title(t, fontsize=10.5)
+    fig.suptitle("Table IV - Inference performance (batch=4, 32 frames)", weight="bold")
     _save(fig, "inference_performance.png")
 
 
@@ -210,12 +293,11 @@ def inference_perf() -> None:
 def syncnet_robust() -> None:
     cond = ["Clean", "+10dB", "+20dB", "Cross-modal"]
     b = [0.892, 0.845, 0.781, 0.023]; f = [0.886, 0.839, 0.774, 0.021]
-    x = np.arange(len(cond)); w = 0.38
-    fig, ax = plt.subplots(figsize=(8, 4))
-    ax.bar(x - w/2, b, w, label="BF16", color=C_BASE)
-    ax.bar(x + w/2, f, w, label="NVFP4-DiT", color=C_OURS)
-    ax.set_xticks(x); ax.set_xticklabels(cond); ax.set_ylabel("SyncNet accuracy")
-    ax.set_title("Table V - Audio-visual sync under noise (<0.7% drop)", weight="bold"); ax.legend()
+    fig, ax = plt.subplots(figsize=(8, 4.2))
+    _grouped(ax, cond, [b, f], ["BF16", "NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.3f}")
+    ax.set_ylabel("SyncNet accuracy")
+    ax.set_title("Table V - Audio-visual sync under noise (<0.7% drop)", weight="bold")
     _save(fig, "syncnet_robustness.png")
 
 
@@ -225,10 +307,14 @@ def syncnet_robust() -> None:
 def training_cost() -> None:
     prec = ["BF16", "FP8", "NVFP4-DiT"]
     gpu = [4800, 2400, 1600]; energy = [28.8, 14.4, 9.6]; cost = [9600, 4800, 3200]
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
-    for ax, t, d in zip(axes, ["GPU hours", "Energy (MWh)", "Cost ($)"], [gpu, energy, cost]):
-        ax.bar(prec, d, color=[C_BASE, "#8fa8c8", C_OURS]); ax.set_title(t, fontsize=9)
-    fig.suptitle("Table VI - Training cost (66.7% reduction)", fontsize=11, weight="bold")
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.9))
+    specs = [("GPU hours", gpu, "{:.0f}"),
+             ("Energy (MWh)", energy, "{:.1f}"),
+             ("Cost ($)", cost, "{:.0f}")]
+    for ax, (t, d, fmt) in zip(axes, specs):
+        _bars(ax, prec, d, fmt=fmt, colors=[C_BASE, "#9bb0c9", C_OURS])
+        ax.set_title(t, fontsize=10.5)
+    fig.suptitle("Table VI - Training cost (66.7% reduction)", weight="bold")
     _save(fig, "training_cost.png")
 
 
@@ -240,14 +326,24 @@ def block_size() -> None:
     fvd = [98.7, 98.9, 99.2, 100.1, 104.3, 98.9]
     sync = [0.888, 0.887, 0.886, 0.882, 0.871, 0.888]
     x = np.arange(len(blk))
-    fig, ax1 = plt.subplots(figsize=(9, 4))
-    ax2 = ax1.twinx()
-    bars = ax1.bar(x, fvd, color=[C_BASE]*5 + [C_OURS], alpha=0.85)
-    ax1.set_ylabel("FVD (lower better)"); ax1.set_xticks(x); ax1.set_xticklabels(blk)
-    ax2.plot(x, sync, color="#c0392b", marker="o", lw=1.6, label="SyncNet")
-    ax2.set_ylabel("SyncNet (higher better)"); ax2.grid(False)
+    fig, ax1 = plt.subplots(figsize=(9, 4.2))
+    bars = ax1.bar(x, fvd, color=[C_BASE] * 5 + [C_OURS],
+                   edgecolor="black", linewidth=0.7, zorder=3)
+    bars[-1].set_hatch("//")
+    for i, v in enumerate(fvd):
+        ax1.text(i, v + 1.3, f"{v:.1f}", ha="center", fontsize=7.5)
+    ax1.set_ylim(0, max(fvd) * 1.15)
+    ax1.set_ylabel("FVD (lower better)")
+    ax1.set_xticks(x); ax1.set_xticklabels(blk)
     ax1.set_title("Table VII - Effect of FP4 block size (DiT-B)", weight="bold")
-    ax2.legend(loc="upper left")
+    _finalize(ax1)
+    ax2 = ax1.twinx()
+    ax2.plot(x, sync, color=C_RED, marker="o", lw=1.8, zorder=4,
+             label="SyncNet accuracy")
+    ax2.set_ylabel("SyncNet (higher better)")
+    ax2.set_ylim(0.86, 0.90)
+    ax2.grid(False)
+    ax2.legend(loc="upper right", frameon=False, fontsize=8)
     _save(fig, "block_size_ablation.png")
 
 
@@ -257,12 +353,10 @@ def block_size() -> None:
 def qat_ablation() -> None:
     cfg = ["No QAT\n(PTQ)", "+Standard\nQAT", "+Learnable\nscales", "+Cross-modal\nQAT", "+Temporal\nloss"]
     fvd = [187.3, 112.4, 102.1, 99.8, 99.2]
-    fig, ax = plt.subplots(figsize=(9, 4))
-    ax.bar(cfg, fvd, color=[C_BASE]*4 + [C_OURS])
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    _bars(ax, cfg, fvd, fmt="{:.1f}")
     ax.set_ylabel("FVD (lower better)")
     ax.set_title("Table VIII - Impact of QAT components", weight="bold")
-    for i, v in enumerate(fvd):
-        ax.text(i, v + 2, f"{v:.1f}", ha="center", fontsize=8)
     _save(fig, "qat_ablation.png")
 
 
@@ -272,12 +366,10 @@ def qat_ablation() -> None:
 def kernels() -> None:
     k = ["FP16\nbaseline", "Naive FP4", "FP4 Triton\n(no pack)", "FP4 Triton\n(packed)", "FP4 FlashAttn\n(ours)"]
     t = [245, 187, 132, 89, 67]
-    fig, ax = plt.subplots(figsize=(9, 4))
-    ax.bar(k, t, color=[C_BASE]*4 + [C_OURS])
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    _bars(ax, k, t, fmt="{:.0f}")
     ax.set_ylabel("Time (us, lower better)")
     ax.set_title("Table IX - Kernel microbenchmarks (DiT-B attention)", weight="bold")
-    for i, v in enumerate(t):
-        ax.text(i, v + 3, f"{v}", ha="center", fontsize=8)
     _save(fig, "kernel_performance.png")
 
 
@@ -287,12 +379,11 @@ def kernels() -> None:
 def cross_dataset() -> None:
     pairs = ["WebVid->UCF", "WebVid->VGG", "UCF->WebVid", "VGG->UCF"]
     b = [125.3, 98.7, 112.4, 118.7]; f = [126.8, 99.9, 114.1, 120.3]
-    x = np.arange(len(pairs)); w = 0.38
-    fig, ax = plt.subplots(figsize=(9, 4))
-    ax.bar(x - w/2, b, w, label="BF16", color=C_BASE)
-    ax.bar(x + w/2, f, w, label="NVFP4-DiT", color=C_OURS)
-    ax.set_xticks(x); ax.set_xticklabels(pairs); ax.set_ylabel("FVD")
-    ax.set_title("Table X - Cross-dataset generalization (1.2-1.5% drop)", weight="bold"); ax.legend()
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    _grouped(ax, pairs, [b, f], ["BF16", "NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.1f}")
+    ax.set_ylabel("FVD")
+    ax.set_title("Table X - Cross-dataset generalization (1.2-1.5% drop)", weight="bold")
     _save(fig, "cross_dataset.png")
 
 
@@ -302,11 +393,15 @@ def cross_dataset() -> None:
 def compression() -> None:
     crf = ["CRF 18", "CRF 23", "CRF 28"]
     b = [98.3, 101.2, 108.7]; f = [99.2, 102.4, 110.1]
-    x = np.arange(len(crf)); w = 0.38
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.plot(crf, b, marker="o", color=C_BASE, label="BF16")
-    ax.plot(crf, f, marker="s", color=C_OURS, label="NVFP4-DiT")
-    ax.set_ylabel("FVD"); ax.set_title("Table XI - Robustness to H.264 compression", weight="bold"); ax.legend()
+    x = np.arange(len(crf))
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    ax.plot(x, b, marker="o", color=C_BASE, lw=1.8, label="BF16")
+    ax.plot(x, f, marker="s", color=C_OURS, lw=1.8, label="NVFP4-DiT")
+    ax.set_xticks(x); ax.set_xticklabels(crf)
+    ax.set_ylabel("FVD")
+    ax.set_title("Table XI - Robustness to H.264 compression", weight="bold")
+    ax.legend(frameon=False, fontsize=9)
+    _finalize(ax)
     _save(fig, "compression_robustness.png")
 
 
@@ -316,12 +411,11 @@ def compression() -> None:
 def resolution() -> None:
     res = ["336x336", "224x224", "168x168"]
     b = [98.3, 112.4, 135.2]; f = [99.2, 113.8, 137.1]
-    x = np.arange(len(res)); w = 0.38
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(x - w/2, b, w, label="BF16", color=C_BASE)
-    ax.bar(x + w/2, f, w, label="NVFP4-DiT", color=C_OURS)
-    ax.set_xticks(x); ax.set_xticklabels(res); ax.set_ylabel("FVD")
-    ax.set_title("Table XII - Robustness to resolution scaling", weight="bold"); ax.legend()
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    _grouped(ax, res, [b, f], ["BF16", "NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.1f}")
+    ax.set_ylabel("FVD")
+    ax.set_title("Table XII - Robustness to resolution scaling", weight="bold")
     _save(fig, "resolution_robustness.png")
 
 
@@ -331,12 +425,11 @@ def resolution() -> None:
 def user_study() -> None:
     metrics = ["Visual Quality", "Temporal Coherence", "Audio-Visual Sync", "Overall"]
     bf16 = [48, 46, 51, 47]; fp4 = [52, 54, 49, 53]
-    x = np.arange(len(metrics)); w = 0.38
-    fig, ax = plt.subplots(figsize=(9, 4))
-    ax.bar(x - w/2, bf16, w, label="Prefer BF16", color=C_BASE)
-    ax.bar(x + w/2, fp4, w, label="Prefer NVFP4-DiT", color=C_OURS)
-    ax.set_xticks(x); ax.set_xticklabels(metrics, fontsize=8); ax.set_ylabel("% preference")
-    ax.set_title("Table XIII - User preference study (n=50)", weight="bold"); ax.legend()
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    _grouped(ax, metrics, [bf16, fp4], ["Prefer BF16", "Prefer NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.0f}")
+    ax.set_ylabel("% preference")
+    ax.set_title("Table XIII - User preference study (n=50)", weight="bold")
     _save(fig, "user_study.png")
 
 
@@ -346,12 +439,11 @@ def user_study() -> None:
 def latency_breakdown() -> None:
     comp = ["Attention", "FFN", "Cross-modal fusion", "Other"]
     b = [112, 78, 45, 10]; f = [38, 26, 15, 5]
-    x = np.arange(len(comp)); w = 0.38
-    fig, ax = plt.subplots(figsize=(9, 4))
-    ax.bar(x - w/2, b, w, label="BF16", color=C_BASE)
-    ax.bar(x + w/2, f, w, label="NVFP4-DiT", color=C_OURS)
-    ax.set_xticks(x); ax.set_xticklabels(comp); ax.set_ylabel("ms / 32-frame video")
-    ax.set_title("Table XIV - Inference latency breakdown (245 -> 84 ms)", weight="bold"); ax.legend()
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    _grouped(ax, comp, [b, f], ["BF16", "NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.0f}")
+    ax.set_ylabel("ms / 32-frame video")
+    ax.set_title("Table XIV - Inference latency breakdown (245 -> 84 ms)", weight="bold")
     _save(fig, "latency_breakdown.png")
 
 
