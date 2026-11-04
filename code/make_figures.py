@@ -156,9 +156,9 @@ def architecture() -> None:
     box(ix, 5.55, iw, 0.70,
         "Patch embed + positional + timestep (sinusoidal) embedding", fs=8.4)
     box(ix, 4.20, iw, 1.05,
-        "DiT Block $\\times$ L\n"
+        "DiT Block $\\times$ L (NVFP4 QAT)\n"
         "Self-Attn (per-head $s_{head}$)  $\\rightarrow$  Cross-Modal Attn (Eq. 10)  $\\rightarrow$  FFN\n"
-        "each Linear layer = NVFP4 (E2M1)", fs=8.2)
+        "each Linear = NVFP4 (E2M1); learnable per-block scale", fs=8.0)
     box(ix, 3.00, iw, 0.72, "AdaLN modulation from timestep  +  LayerNorm", fs=8.4)
     box(ix, 1.85, iw, 0.80,
         "Final norm + linear head  $\\rightarrow$  predicted noise $\\epsilon_\\theta$", fs=8.4)
@@ -187,6 +187,14 @@ def architecture() -> None:
     # ---- Backbone -> output / serving band ----
     arrow(bx + bw, 4.47, ox, 4.47)
     arrow(cx, by, cx, 1.24)
+
+    # ---- Iterative denoising loop (the block is applied T steps: x_T -> x_0) ----
+    ax.add_patch(FancyArrowPatch((bx + bw - 0.12, 2.10), (bx + bw - 0.12, 5.55),
+                                connectionstyle="arc3,rad=0.32", arrowstyle="-|>",
+                                mutation_scale=12, lw=1.3, color="#9a9a9a", zorder=4))
+    ax.text(bx + bw + 0.04, 3.70,
+            "denoising\nsteps  $t=T\\!\\rightarrow\\!0$",
+            ha="left", va="center", fontsize=7.4, color="#666666", zorder=7)
 
     ax.set_title("NVFP4-DiT: 4-bit audio-guided video diffusion transformer",
                  fontsize=12.5, weight="bold", pad=10)
@@ -254,15 +262,20 @@ def main_results() -> None:
 def architectures() -> None:
     models = ["DiT-S", "DiT-B", "DiT-L", "SVD"]
     fvd_b = [112.4, 98.3, 87.6, 82.1]; fvd_f = [113.8, 99.2, 88.9, 83.4]
+    sync_b = [0.854, 0.892, 0.917, 0.903]; sync_f = [0.849, 0.886, 0.912, 0.898]
     mem_b = [14.2, 28.5, 56.3, 42.1]; mem_f = [3.2, 6.8, 13.5, 10.1]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.5, 4.2))
     _grouped(ax1, models, [fvd_b, fvd_f], ["BF16", "NVFP4-DiT"],
              [C_BASE, C_OURS], [None, "//"], fmt="{:.1f}")
     ax1.set_title("FVD (lower better)")
-    _grouped(ax2, models, [mem_b, mem_f], ["BF16", "NVFP4-DiT"],
+    _grouped(ax2, models, [sync_b, sync_f], ["BF16", "NVFP4-DiT"],
+             [C_BASE, C_OURS], [None, "//"], fmt="{:.3f}")
+    ax2.set_title("SyncNet (higher better)")
+    _grouped(ax3, models, [mem_b, mem_f], ["BF16", "NVFP4-DiT"],
              [C_BASE, C_OURS], [None, "//"], fmt="{:.1f}")
-    ax2.set_title("Memory (GB) - 76.3% avg reduction")
-    fig.suptitle("Table III - Quality & memory across architectures", weight="bold")
+    ax3.set_title("Memory (GB) - 76.3% avg reduction")
+    fig.suptitle("Table III - Quality, synchronization & memory across architectures",
+                 weight="bold")
     _save(fig, "quality_architectures.png")
 
 
