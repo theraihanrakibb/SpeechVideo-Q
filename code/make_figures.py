@@ -46,46 +46,71 @@ def _save(fig, name: str) -> None:
 # 1. Architecture / pipeline diagram
 # --------------------------------------------------------------------------- #
 def architecture() -> None:
-    fig, ax = plt.subplots(figsize=(11, 6.2))
+    fig, ax = plt.subplots(figsize=(12, 6.6))
     ax.set_xlim(0, 12); ax.set_ylim(0, 7); ax.axis("off")
 
-    def box(x, y, w, h, text, fc="#eef3fb", ec="#4c72b0", fs=9, lw=1.4):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.12",
-                                    fc=fc, ec=ec, lw=lw))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs)
+    def box(x, y, w, h, text, fc="#eef3fb", ec="#4c72b0", fs=9, lw=1.4, weight="normal"):
+        ax.add_patch(FancyBboxPatch((x, y), w, h,
+                                    boxstyle="round,pad=0.02,rounding_size=0.10",
+                                    fc=fc, ec=ec, lw=lw, zorder=2))
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center",
+                fontsize=fs, weight=weight, zorder=3, linespacing=1.35)
 
-    def arrow(x1, y1, x2, y2):
+    def arrow(x1, y1, x2, y2, color="#555"):
         ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>",
-                                     mutation_scale=12, lw=1.3, color="#555"))
+                                     mutation_scale=14, lw=1.5, color=color,
+                                     shrinkA=1, shrinkB=1, zorder=6))
 
-    # Inputs
-    box(0.2, 5.3, 2.0, 0.9, "Text prompt\n(text encoder)", fc="#f7f0e6", ec="#dd8452")
-    box(0.2, 3.9, 2.0, 0.9, "Audio\nmel-spectrogram", fc="#f7f0e6", ec="#dd8452")
-    box(0.2, 2.5, 2.0, 0.9, "Noisy video\nlatents  x_t", fc="#f7f0e6", ec="#dd8452")
+    # ---- Inputs (left column) ----
+    xi, wi, hi = 0.28, 2.05, 0.92
+    box(xi, 5.45, wi, hi, "Noisy video\nlatents  $x_T$", fc="#fdf2e9", ec="#dd8452")
+    box(xi, 4.12, wi, hi, "Text prompt\n(text encoder)", fc="#fdf2e9", ec="#dd8452")
+    box(xi, 2.79, wi, hi, "Audio\nmel-spectrogram", fc="#fdf2e9", ec="#dd8452")
 
-    # DiT backbone
-    box(2.8, 1.4, 6.0, 5.0, "", fc="#fbfbfb", ec="#888", lw=1.0)
-    ax.text(5.8, 6.15, "Audio-Guided Video DiT  (NVFP4 QAT)", ha="center", fontsize=10, weight="bold")
-    box(3.1, 5.0, 5.4, 0.8, "Patch embed + positional + timestep (sinusoidal) embedding")
-    box(3.1, 3.9, 5.4, 0.8, "DiT Block x L:  Self-Attn (per-head s_head) -> Cross-Modal Attn (Eq. 10) -> FFN",
-        fc="#eef3fb")
-    box(3.1, 2.8, 5.4, 0.8, "AdaLN modulation from timestep  +  LayerNorm")
-    box(3.1, 1.7, 5.4, 0.8, "Final norm + linear head -> predicted noise eps_theta")
+    # ---- Audio-guided DiT backbone (center) ----
+    bx, by, bw, bh = 2.95, 1.75, 6.15, 4.75
+    box(bx, by, bw, bh, "", fc="#fbfbfb", ec="#888", lw=1.1)
+    ax.text(bx + bw / 2, by + bh + 0.10, "Audio-Guided Video DiT  (NVFP4 QAT)",
+            ha="center", va="bottom", fontsize=10.5, weight="bold")
 
-    # Output
-    box(9.3, 3.6, 2.4, 1.0, "Denoised latents\n-> VAE decoder\n-> Video", fc="#e9f5ec", ec="#59a14f")
+    ix, iw = bx + 0.22, bw - 0.44
+    box(ix, 5.55, iw, 0.70,
+        "Patch embed + positional + timestep (sinusoidal) embedding", fs=8.4)
+    box(ix, 4.20, iw, 1.05,
+        "DiT Block $\\times$ L\n"
+        "Self-Attn (per-head $s_{head}$)  $\\rightarrow$  Cross-Modal Attn (Eq. 10)  $\\rightarrow$  FFN\n"
+        "each Linear layer = NVFP4 (E2M1)", fs=8.2)
+    box(ix, 3.00, iw, 0.72, "AdaLN modulation from timestep  +  LayerNorm", fs=8.4)
+    box(ix, 1.85, iw, 0.80,
+        "Final norm + linear head  $\\rightarrow$  predicted noise $\\epsilon_\\theta$", fs=8.4)
 
-    # Kernels / serving band
-    box(2.8, 0.25, 6.0, 0.9, "FP4-packed Triton kernels (Section V-A)  +  vLLM continuous batching (Algorithm 3)",
-        fc="#fdecea", ec="#c0392b")
+    # ---- Output ----
+    ox, oy, ow, oh = 9.55, 3.95, 2.20, 1.05
+    box(ox, oy, ow, oh, "Denoised latents\n$\\rightarrow$ VAE decoder\n$\\rightarrow$ Video",
+        fc="#e9f5ec", ec="#59a14f")
 
-    # arrows
-    for y in (5.75, 4.35, 2.95):
-        arrow(2.2, y, 2.8, 4.0)
-    arrow(8.5, 4.0, 9.3, 4.1)
-    arrow(5.8, 1.4, 5.8, 1.15)
+    # ---- Kernels / serving band ----
+    box(bx, 0.42, bw, 0.82,
+        "FP4-packed Triton kernels (Section V-A)   +   vLLM continuous batching (Algorithm 3)",
+        fc="#fdecea", ec="#c0392b", fs=8.6)
 
-    ax.set_title("NVFP4-DiT: 4-bit audio-guided video diffusion transformer", fontsize=12, weight="bold")
+    # ---- Input -> backbone arrows (parallel, semantically aligned) ----
+    arrow(2.33, 5.91, bx + 0.02, 5.91)   # latents  -> patch embed
+    arrow(2.33, 4.58, bx + 0.02, 4.60)   # text     -> cross-modal block
+    arrow(2.33, 3.25, bx + 0.02, 4.38)   # audio    -> cross-modal block
+
+    # ---- Pipeline flow inside the backbone ----
+    cx = ix + iw / 2
+    arrow(cx, 5.55, cx, 5.25)
+    arrow(cx, 4.20, cx, 3.72)
+    arrow(cx, 3.00, cx, 2.65)
+
+    # ---- Backbone -> output / serving band ----
+    arrow(bx + bw, 4.47, ox, 4.47)
+    arrow(cx, by, cx, 1.24)
+
+    ax.set_title("NVFP4-DiT: 4-bit audio-guided video diffusion transformer",
+                 fontsize=12.5, weight="bold", pad=10)
     _save(fig, "architecture.png")
 
 

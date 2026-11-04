@@ -6,7 +6,9 @@ Official implementation of **NVFP4-DiT**, a low-precision framework for training
 
 NVFP4-DiT combines (i) a theoretical analysis of FP4 diffusion under block-wise scaling with a sufficient condition for temporal coherence, (ii) **adaptive block-wise quantization** and **quantization-aware training (QAT)** with learnable per-head scales for cross-modal attention, and (iii) **custom Triton kernels** for FP4-packed matrix multiplication and attention plus a vLLM-style serving scheduler. Experiments on WebVid-10M, VGGSound, and UCF-101 show that 4-bit training retains competitive multimodal quality while substantially cutting memory, latency, and energy.
 
-![Architecture](images/architecture.png)
+![NVFP4-DiT architecture](images/architecture.png)
+
+*Figure 1. NVFP4-DiT pipeline. Noisy video latents together with text and audio conditioning enter an audio-guided video DiT trained with NVFP4 (E2M1) quantization-aware training; inference is accelerated by FP4-packed Triton kernels (Section V-A) and a vLLM-style continuous-batching scheduler (Algorithm 3).*
 
 ---
 
