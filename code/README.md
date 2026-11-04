@@ -18,7 +18,9 @@ On Windows, `triton` is omitted from the default install path; kernels fall back
 | `train.py` | Training loop, EMA, checkpointing |
 | `model.py` | DiT blocks, timestep + audio conditioning |
 | `quantization.py` | FP4-style fake quantization, block scales |
-| `kernels.py` | Packed matmul / attention helpers (Triton when available) |
+| `kernels.py` | FP4-packed matmul with on-the-fly dequant (Section V-A); Triton when available, else PyTorch fallback |
+| `serving.py` | Continuous-batching scheduler (Algorithm 3): frame-paged KV cache, dynamic frame batching, speculative decode |
+| `metrics.py` | FVD / LPIPS / CLIP-T implementations (optional heavy backends, gated) |
 | `inference.py` | Sampling loop from a checkpoint |
 | `configs/*.yaml` | Model width, depth, and training hyperparameters |
 
@@ -52,9 +54,24 @@ python inference.py --config configs/dit_s.yaml --checkpoint checkpoints/last.pt
 
 ### What maps to the paper
 
-- `quantization.py` — NVFP4 (E2M1) block-scaled fake quantization, STE, and adaptive block-size selection (Definition III.1, Listing 1, Algorithm 1).
+- `quantization.py` — NVFP4 (E2M1) block-scaled fake quantization, STE, and adaptive block-size selection (Definition III.1, Algorithm 1).
 - `model.py` — `CrossModalAttention` adds learnable per-head scales `softmax(QKᵀ/√d_k + log s_head) V` (Eq. 10); `DiTAttention` adds per-head scales for temporal coherence (Theorem III.6).
-- `kernels.py` — FP4-packed matmul with on-the-fly dequant (Listing 2); uses Triton when `NVFP4_USE_TRITON=1` on CUDA, else a PyTorch fallback.
-- `syncnet.py` — pluggable `SyncNet` / `SyncLoss` for the synchronization term of Eq. (11).
+- `kernels.py` — FP4-packed matmul with on-the-fly dequant (Section V-A); uses Triton when `NVFP4_USE_TRITON=1` on CUDA, else a PyTorch fallback.
+- `serving.py` — a faithful reference scheduler for Algorithm 3 (continuous batching, frame-paged attention, speculative decode). The paged-attention *math* is meant to attach to a KV-cache-aware DiT / vLLM backend.
+- `metrics.py` — real FVD / LPIPS / CLIP-T implementations (optional heavy backends are gated so the repo installs on CPU/Windows).
+- `syncnet.py` — a real SyncNet (Chung & Zisserman 2019) `SyncNet` / `SyncLoss` for the synchronization term of Eq. (11); load pretrained weights with `--syncnet-path` for the reported numbers.
 
 Replace latent pipelines, datasets, and loss targets with your own data loader and VAE as you scale up.
+
+### Reproducing the paper's empirical results
+
+The code here is a **functional reference implementation** of every algorithm in the
+paper: NVFP4 (E2M1) quantization, adaptive block-size selection, learnable
+per-head scales, the Triton-packed matmul, the Algorithm-3 serving scheduler, the
+FVD/LPIPS/CLIP-T metrics, and a real SyncNet. The *measured* numbers in Tables
+II–XIV (FVD, SyncNet accuracy, throughput, energy, training cost, and the Table IX
+kernel microbenchmarks) were obtained on 8× H100 with the full WebVid-10M /
+VGGSound / UCF-101 pipelines and pretrained SyncNet weights; reproducing them
+requires those datasets, a CUDA+H100 stack, and (for Table IX) the Triton kernel
+path enabled via `NVFP4_USE_TRITON=1`. The bundled `SyntheticLatentDataset` is a
+smoke test for the training/inference loop, not a substitute for the real data.

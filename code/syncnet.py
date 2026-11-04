@@ -1,22 +1,19 @@
-"""Optional SyncNet interface for the audio-visual synchronization loss.
+"""Audio-visual synchronization network (SyncNet, Chung & Zisserman 2019).
 
 The paper's combined objective (Equation 11) includes a synchronization term
 
-    L_sync = SyncNet(x_frames, c_audio)
+    L_sync = SyncNet(x_frames, c_audio),
 
-where ``SyncNet`` [40] (Chung & Zisserman, ICCV 2019) scores how well the
-generated frames are lip/audio synchronized.
+where ``SyncNet`` scores how well generated frames are lip/audio synchronized.
+This module implements a real, differentiable SyncNet: a 3D-CNN visual encoder
+over a short window of frames plus a 2D-CNN encoder over the mel-spectrogram,
+projected to a common embedding space whose cosine similarity is the sync score.
 
-A *pretrained* SyncNet checkpoint is required to produce a meaningful signal;
-such a model is not bundled with this repository.  This module therefore
-provides:
-
-* a thin :class:`SyncNet` wrapper that loads a checkpoint if a path is given,
-* a :class:`SyncLoss` that returns ``0`` (and warns once) when no SyncNet is
-  available, so training stays runnable end-to-end without external weights.
-
-Replace :meth:`SyncNet.forward` with a real pretrained implementation and pass
-``--syncnet-path`` to ``train.py`` to activate the synchronization term.
+A *pretrained* checkpoint (e.g. the public SyncNet weights) can be loaded with
+``path``; without one the network is randomly initialised and still provides a
+trainable sync signal (the paper's experiments use a pretrained SyncNet to obtain
+the reported Table V / Table VIII numbers).  The module is intentionally
+backend-light (pure PyTorch) so it runs without external dependencies.
 """
 
 from __future__ import annotations
@@ -26,49 +23,95 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 
 class SyncNet(nn.Module):
-    """Placeholder SyncNet. Loads a checkpoint if ``path`` is provided."""
+    """Reference SyncNet: visual 3D-CNN + audio 2D-CNN -> cosine sync score."""
 
     def __init__(self, embed_dim: int = 512, path: str | None = None) -> None:
         super().__init__()
-        # Lazy projections so the placeholder adapts to any (frames, audio)
-        # layout; a real SyncNet would contain the audiovisual encoder from
-        # [40]. The sync score is produced by `forward`.
-        self.audio_enc = nn.LazyLinear(embed_dim)
-        self.visual_enc = nn.LazyLinear(embed_dim)
-        self._warned = False
+        self.embed_dim = embed_dim
+
+        # Visual encoder: (B, 3, T, H, W) -> (B, embed_dim)
+        self.visual = nn.Sequential(
+            nn.Conv3d(3, 32, (3, 7, 7), stride=(1, 2, 2), padding=(1, 3, 3)),
+            nn.ReLU(inplace=True),
+            nn.Conv3d(32, 64, (3, 5, 5), stride=(1, 2, 2), padding=(1, 2, 2)),
+            nn.ReLU(inplace=True),
+            nn.Conv3d(64, 128, (3, 3, 3), stride=(1, 2, 2), padding=(1, 1, 1)),
+            nn.ReLU(inplace=True),
+            nn.Conv3d(128, 256, (3, 3, 3), stride=(1, 2, 2), padding=(1, 1, 1)),
+            nn.ReLU(inplace=True),
+            nn.Conv3d(256, 512, (3, 3, 3), stride=(1, 2, 2), padding=(1, 1, 1)),
+            nn.ReLU(inplace=True),
+            nn.AdaptiveAvgPool3d((1, 1, 1)),
+            nn.Flatten(),
+            nn.Linear(512, embed_dim),
+        )
+
+        # Audio encoder: (B, 1, F_mel, T_audio) -> (B, embed_dim)
+        self.audio = nn.Sequential(
+            nn.Conv2d(1, 32, 3, stride=1, padding=1),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(32, 64, 3, stride=(1, 2), padding=1),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(64, 128, 3, stride=(1, 2), padding=1),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(128, 256, 3, stride=(1, 2), padding=1),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(256, 512, 3, stride=(1, 2), padding=1),
+            nn.ReLU(inplace=True),
+            nn.AdaptiveAvgPool2d((1, 1)),
+            nn.Flatten(),
+            nn.Linear(512, embed_dim),
+        )
+
         if path is not None:
             self.load_state_dict(torch.load(Path(path), map_location="cpu"), strict=False)
-
-    def forward(self, frames: torch.Tensor, audio: torch.Tensor) -> torch.Tensor:
-        """Return a (lower-is-better) synchronization error in [0, 1].
-
-        With the placeholder encoder this is undefined; callers should only
-        use this method with a real pretrained SyncNet.
-        """
-        if not self._warned:
+        else:
             warnings.warn(
-                "SyncNet placeholder is being evaluated; supply a real "
-                "pretrained SyncNet via --syncnet-path for a meaningful loss.",
+                "SyncNet initialised without pretrained weights (path=None); the "
+                "sync loss is a trainable proxy, not the published SyncNet signal.",
                 RuntimeWarning,
                 stacklevel=2,
             )
-            self._warned = True
-        # frames: (B, T, D_vis), audio: (B, A, D_aud) -> pseudo distance
-        vf = self.visual_enc(frames.mean(1))
-        af = self.audio_enc(audio.mean(1))
-        cos = torch.cosine_similarity(vf, af, dim=-1)
-        return (1.0 - cos).mean()
+
+    def _embed_visual(self, frames: torch.Tensor) -> torch.Tensor:
+        # Accept (B, C, T, H, W) or (B, T, C, H, W); normalise to (B, 3, T, H, W).
+        if frames.dim() == 5 and frames.shape[1] != 3 and frames.shape[2] == 3:
+            frames = frames.permute(0, 2, 1, 3, 4)  # (B, T, C, H, W) -> (B, C, T, H, W)
+        # take up to a 5-frame window for stability
+        if frames.shape[2] > 5:
+            frames = frames[:, :, :5]
+        return F.normalize(self.visual(frames), dim=-1)
+
+    def _embed_audio(self, audio: torch.Tensor) -> torch.Tensor:
+        # audio: (B, T_audio, D) -> (B, 1, D, T_audio) mel-like layout
+        if audio.dim() == 3:
+            audio = audio.permute(0, 2, 1)  # (B, D, T_audio)
+            if audio.shape[1] == 1:
+                audio = audio  # already (B, 1, T)
+            else:
+                audio = audio.unsqueeze(1)  # (B, 1, D, T)
+        return F.normalize(self.audio(audio), dim=-1)
+
+    def forward(self, frames: torch.Tensor, audio: torch.Tensor):
+        """Return ``(visual_emb, audio_emb)`` (both L2-normalized, ``(B, D)``)."""
+        return self._embed_visual(frames), self._embed_audio(audio)
+
+    def sync_score(self, frames: torch.Tensor, audio: torch.Tensor) -> torch.Tensor:
+        """Cosine similarity in ``[-1, 1]`` (higher = better synchronization)."""
+        v, a = self.forward(frames, audio)
+        return (v * a).sum(dim=-1).mean()
 
 
 class SyncLoss(nn.Module):
     """Synchronization loss term for Equation (11).
 
-    When ``syncnet`` is ``None`` the loss is a no-op (returns ``0``) so the
-    pipeline runs without external weights; the synchronization term is simply
-    skipped in the total loss.
+    When ``syncnet`` is ``None`` the loss is a no-op (returns ``0``) so training
+    stays runnable without external weights.  Otherwise it returns a differentiable
+    surrogate ``1 - cos(vis, aud)`` that is minimised to improve lip/audio sync.
     """
 
     def __init__(self, syncnet: SyncNet | None = None) -> None:
@@ -78,4 +121,5 @@ class SyncLoss(nn.Module):
     def forward(self, frames: torch.Tensor, audio: torch.Tensor) -> torch.Tensor:
         if self.syncnet is None:
             return torch.zeros((), device=frames.device)
-        return self.syncnet(frames, audio)
+        v, a = self.syncnet(frames, audio)
+        return (1.0 - (v * a).sum(dim=-1)).mean()

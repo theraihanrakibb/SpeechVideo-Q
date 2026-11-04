@@ -42,6 +42,13 @@ def main() -> None:
         default=None,
         help="Override number of reverse diffusion steps (default: full schedule)",
     )
+    ap.add_argument(
+        "--use-kernel",
+        action="store_true",
+        help="Use the real packed NVFP4 matmul kernel (Section V-A) at inference "
+             "instead of STE fake-quantization. Requires NVFP4_USE_TRITON=1 + CUDA "
+             "for the Triton path; otherwise falls back to the PyTorch FP4 matmul.",
+    )
     args = ap.parse_args()
 
     base = Path(__file__).resolve().parent
@@ -71,6 +78,16 @@ def main() -> None:
             apply_adaptive_fp4(model, candidates=(1, 2, 4, 8, 16, 32, 64))
         else:
             apply_fp4_to_linear_modules(model, block_size=int(tcfg.get("fp4_block_size", 64)))
+
+    if args.use_kernel:
+        from kernels import swap_linears_to_kernel
+
+        if tcfg.get("adaptive_block_size", False):
+            print("[warn] --use-kernel uses a single fp4_block_size; per-layer adaptive "
+                  "block sizes are ignored in the kernel path.")
+        swap_linears_to_kernel(model, block_size=int(tcfg.get("fp4_block_size", 64)))
+        print(f"[info] swapped FP4Linear -> FP4LinearKernel (block_size="
+              f"{tcfg.get('fp4_block_size', 64)}).")
 
     ckpt = torch.load(Path(args.checkpoint), map_location=device, weights_only=False)
     state = ckpt["ema"] if args.use_ema and "ema" in ckpt else ckpt["model"]

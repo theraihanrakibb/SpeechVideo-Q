@@ -1,39 +1,22 @@
 # Python
 __pycache__/
-*.py[cod]
+*.pyc
 *.egg-info/
-.eggs/
-dist/
-build/
-.venv/
-venv/
-.env
 
-# LaTeX
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.log
-paper/*.out
-paper/*.toc
-paper/*.synctex.gz
-paper/*.fdb_latexmk
-paper/*.fls
-paper/pdf/
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.lof
+*.lot
 
-# Checkpoints and large artifacts
-code/checkpoints/
-*.pt
-*.pth
-*.ckpt
-
-# OS / editor
-.DS_Store
+# OS
 Thumbs.db
-*.swp
-.idea/
-.vscode/
+.DS_Store
 
-# Keep small demo media tracked; ignore very large exports
-results/sample_videos/*.mkv
-results/sample_videos/raw/
+# Generated results
+results/
+code/checkpoints/*.pt

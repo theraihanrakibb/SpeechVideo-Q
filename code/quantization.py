@@ -1,7 +1,7 @@
 """NVFP4 (E2M1) fake quantization for quantization-aware training (QAT).
 
 This module implements the block-scaled NVFP4 quantization described in the
-paper (Definition III.1, Lemma III.2, Listing 1) and the adaptive block-size
+paper (Definition III.1, Lemma III.2) and the adaptive block-size
 selection of Algorithm 1 / Equation (9).
 
 NVFP4 format
@@ -14,7 +14,7 @@ bits and 1 mantissa bit** (E2M1).  The representable magnitudes are
 so the dynamic range is limited to ``[-6, 6]`` (Definition III.1 clips the
 scaled domain to ``[-6, 6]``).
 
-Block-scaled fake quantization (Listing 1)
+Block-scaled fake quantization (Algorithm 1 / Eq. 9)
 ------------------------------------------
 For a tensor ``x`` split into blocks of ``block_size`` elements we use one
 scale per block,

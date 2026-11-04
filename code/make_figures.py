@@ -76,7 +76,7 @@ def architecture() -> None:
     box(9.3, 3.6, 2.4, 1.0, "Denoised latents\n-> VAE decoder\n-> Video", fc="#e9f5ec", ec="#59a14f")
 
     # Kernels / serving band
-    box(2.8, 0.25, 6.0, 0.9, "FP4-packed Triton kernels (Listing 2)  +  vLLM continuous batching (Alg. 3)",
+    box(2.8, 0.25, 6.0, 0.9, "FP4-packed Triton kernels (Section V-A)  +  vLLM continuous batching (Algorithm 3)",
         fc="#fdecea", ec="#c0392b")
 
     # arrows
