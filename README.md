@@ -131,8 +131,8 @@ with `λ_sync = 0.1`, `λ_temp = 0.01` (Table XV). A straight-through estimator 
 ## Quick start
 
 ```bash
-git clone https://github.com/theraihanrakibb/NVFP4-DiT.git
-cd NVFP4-DiT
+git clone https://github.com/theraihanrakibb/nvfp4-dit.git
+cd nvfp4-dit
 pip install -r code/requirements.txt
 ```
 
@@ -206,7 +206,7 @@ The paper's DiT-B reference (Table XVI) is 12 layers, hidden 768, 12 heads, MLP 
 ## Repository layout
 
 ```
-NVFP4-DiT/
+nvfp4-dit/
 ├── code/                # PyTorch training, QAT, kernels, inference, figure script
 │   ├── configs/         # dit_s / dit_b / dit_l YAML configs
 │   ├── model.py
