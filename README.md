@@ -237,7 +237,7 @@ nvfp4-dit/
 ## Limitations
 
 - QAT adds ~20% overhead per step vs. BF16, but total training is ~66% shorter due to FP4 acceleration.
-- NVFP4 tensor cores are only available on H100/B200 (not Ada/Ampere).
+- NVIDIA H100 (Hopper) does not support native NVFP4 Tensor Core computation. [Native NVFP4 support starts with Blackwell (SM100)](https://docs.nvidia.com/deeplearning/transformer-engine/features/low_precision_training/nvfp4/nvfp4.html). The Triton implementation in this repository stores weights in packed FP4, then unpacks and dequantizes them before the dot product.
 - Long video generation (>128 frames) can accumulate quantization error; hierarchical quantization is future work.
 - Theoretical bounds are worst-case; practical degradation is <1%.
 
