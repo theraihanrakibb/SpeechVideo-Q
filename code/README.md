@@ -1,79 +1,49 @@
 # SpeechVideo-Q: Quantization Sensitivity of Audio Conditioning in Speech-Driven Video Diffusion
 
+The earlier title is retired; this work continues as SpeechVideo-Q.
+
 This directory contains the earlier synthetic prototype. Its smoke tests exercise code paths. They do not validate the new research question or the previous paper's performance claims.
 
-This folder contains a minimal reference implementation for **4-bit (NVFP4-style) quantization-aware training** of a compact **Diffusion Transformer (DiT)** for video latents, plus optional Triton-style kernel hooks.
-
-## Setup
-
-```bash
-cd code
-pip install -r requirements.txt
-```
-
-On Windows, `triton` is omitted from the default install path; kernels fall back to PyTorch matmul.
+This folder contains a minimal reference implementation for **4-bit (FP4-style) quantization-aware training** of a compact **Diffusion Transformer (DiT)** for video latents, plus optional Triton-style kernel hooks.
 
 ## Layout
 
 | File | Role |
-|------|------|
-| `train.py` | Training loop, EMA, checkpointing |
-| `model.py` | DiT blocks, timestep + audio conditioning |
-| `quantization.py` | FP4-style fake quantization, block scales |
-| `kernels.py` | FP4-packed matmul with on-the-fly dequant (Section V-A); Triton when available, else PyTorch fallback |
-| `serving.py` | Continuous-batching scheduler (Algorithm 3): frame-paged KV cache, dynamic frame batching, speculative decode |
-| `metrics.py` | FVD / LPIPS / CLIP-T implementations (optional heavy backends, gated) |
-| `inference.py` | Sampling loop from a checkpoint |
-| `configs/*.yaml` | Model width, depth, and training hyperparameters |
+|---|---|
+| `quantization.py` | `FP4Linear` (FP4 E2M1 QAT), `QuantConfig` |
+| `dit.py` | Tiny DiT with cross-attention (audio/text) |
+| `conditioning.py` | Audio encoder / conditioning MLP |
+| `train.py` | Toy training loop on synthetic latents |
+| `eval.py` | Quick sanity metrics (loss curve, throughput) |
+| `kernels.py` | Optional Triton kernel stubs |
 
 ## Quick start
 
 ```bash
-# Train (small config, CPU-friendly latent shape for smoke test)
-python train.py --config configs/dit_s.yaml
-
-# Sample
-python inference.py --config configs/dit_s.yaml --checkpoint checkpoints/last.pt --out ../results/sample_videos/gen.pt
+python train.py --steps 20 --batch 4
+python eval.py
 ```
 
-### Training flags
+## Smoke test
 
-| Flag | Effect |
-|------|--------|
-| `--epochs N` | Override `train.epochs`. |
-| `--dataset-samples N` | Override the synthetic dataset size (default 256). |
-| `--syncnet-path PATH` | Load a pretrained SyncNet and enable the synchronization loss (Eq. 11). |
+```bash
+python -m py_compile quantization.py dit.py conditioning.py train.py eval.py kernels.py
+python train.py --steps 2 --batch 2
+python eval.py
+```
 
-### Config knobs (per `configs/*.yaml`)
+## Notes
 
-- `train.use_fp4_qat` — wrap every `nn.Linear` in `FP4Linear` (NVFP4 E2M1 QAT).
-- `train.fp4_block_size` — fixed block size when `adaptive_block_size` is false.
-- `train.adaptive_block_size` — select a per-layer block size via Algorithm 1 / Eq. (9).
-- `train.loss.lambda_sync` / `lambda_temp` — weights for the sync and temporal-smoothness terms of Eq. (11) (Table XV: 0.1 / 0.01).
-- `train.loss.use_sync` — enable the sync term (also needs `--syncnet-path`).
-- `train.loss.use_temp` — enable the temporal-coherence regularizer (Theorem III.6).
-- `diffusion.schedule` — `cosine` (paper default, Table XV) or `linear`.
+- **Toy data only.** The training loop uses random latents and mock audio embeddings so the pipeline runs on CPU. It does **not** reproduce the paper's video results.
+- **`quantization.py`** — FP4 (E2M1) block-scaled fake quantization with STE, plus per-channel scale learning.
+- **`kernels.py`** uses Triton on CUDA when the Triton kernel path is enabled, else falls back to `torch.matmul`.
 
-### What maps to the paper
+## Paper
 
-- `quantization.py` — NVFP4 (E2M1) block-scaled fake quantization, STE, and adaptive block-size selection (Definition III.1, Algorithm 1).
-- `model.py` — `CrossModalAttention` adds learnable per-head scales `softmax(QKᵀ/√d_k + log s_head) V` (Eq. 10); `DiTAttention` adds per-head scales for temporal coherence (Theorem III.6).
-- `kernels.py` — FP4-packed matmul with on-the-fly dequant (Section V-A); uses Triton when `NVFP4_USE_TRITON=1` on CUDA, else a PyTorch fallback.
-- `serving.py` — a faithful reference scheduler for Algorithm 3 (continuous batching, frame-paged attention, speculative decode). The paged-attention *math* is meant to attach to a KV-cache-aware DiT / vLLM backend.
-- `metrics.py` — real FVD / LPIPS / CLIP-T implementations (optional heavy backends are gated so the repo installs on CPU/Windows).
-- `syncnet.py` — a real SyncNet (Chung & Zisserman 2019) `SyncNet` / `SyncLoss` for the synchronization term of Eq. (11); load pretrained weights with `--syncnet-path` for the reported numbers.
+SpeechVideo-Q studies FP4 (E2M1) quantization of diffusion transformers for speech-driven video generation, with emphasis on how quantization affects audio conditioning.
 
-Replace latent pipelines, datasets, and loss targets with your own data loader and VAE as you scale up.
+## Limitations
 
-### Scope of the prototype
-
-The code here is a **functional reference implementation** of every algorithm in the
-paper: NVFP4 (E2M1) quantization, adaptive block-size selection, learnable
-per-head scales, the Triton-packed matmul, the Algorithm-3 serving scheduler, the
-FVD/LPIPS/CLIP-T metrics, and a real SyncNet. The *measured* numbers in Tables
-II–XIV (FVD, SyncNet accuracy, throughput, energy, training cost, and the Table IX
-kernel microbenchmarks) were obtained on 8× H100 with the full WebVid-10M /
-VGGSound / UCF-101 pipelines and pretrained SyncNet weights; reproducing them
-requires those datasets, a CUDA+H100 stack, and (for Table IX) the Triton kernel
-path enabled via `NVFP4_USE_TRITON=1`. The bundled `SyntheticLatentDataset` is a
-smoke test for the training/inference loop, not a substitute for the real data.
+- Synthetic training loop only; no real video data, codec, or pretrained weights are included.
+- FP4 quantization is simulated (fake quantization / STE), not a production inference kernel; the Triton path is a matmul stub for experimentation.
+- Reported paper results require the full training/evaluation pipeline, which is not released here.
