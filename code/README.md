@@ -1,4 +1,6 @@
-# NVFP4-DiT — training and inference code
+# SpeechVideo-Q: Quantization Sensitivity of Audio Conditioning in Speech-Driven Video Diffusion
+
+This directory contains the earlier synthetic prototype. Its smoke tests exercise code paths. They do not validate the new research question or the previous paper's performance claims.
 
 This folder contains a minimal reference implementation for **4-bit (NVFP4-style) quantization-aware training** of a compact **Diffusion Transformer (DiT)** for video latents, plus optional Triton-style kernel hooks.
 
@@ -63,7 +65,7 @@ python inference.py --config configs/dit_s.yaml --checkpoint checkpoints/last.pt
 
 Replace latent pipelines, datasets, and loss targets with your own data loader and VAE as you scale up.
 
-### Reproducing the paper's empirical results
+### Scope of the prototype
 
 The code here is a **functional reference implementation** of every algorithm in the
 paper: NVFP4 (E2M1) quantization, adaptive block-size selection, learnable

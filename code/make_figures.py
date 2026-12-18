@@ -1,4 +1,4 @@
-"""Generate all paper figures into the repo-root ``images/`` folder.
+"""Generate all paper figures into the ``docs/legacy-figures/`` folder.
 
 Every figure is produced directly from the tables in the paper (main text +
 appendix), so the plots stay in sync with the reported numbers. Run:
@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-OUT = Path(__file__).resolve().parents[1] / "images"
+OUT = Path(__file__).resolve().parents[1] / "docs" / "legacy-figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # ---- Palette ---------------------------------------------------------------- #
