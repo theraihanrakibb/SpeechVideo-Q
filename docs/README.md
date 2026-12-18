@@ -2,6 +2,8 @@
 
 *Quantization Sensitivity of Audio Conditioning in Speech-Driven Video Diffusion*
 
+The earlier title, *NVFP4-DiT: Efficient 4-Bit Audio-Guided Video Diffusion Transformers for Low-Cost Video Generation*, is retired. This work continues as **SpeechVideo-Q**.
+
 Does 4-bit weight quantization weaken a video diffusion model’s response to speech? We’re testing whether keeping audio-conditioning layers at higher precision preserves lip sync under the same weight-memory budget.
 
 ## Repository
