@@ -1,10 +1,17 @@
-# SpeechVideo-Q: Quantization Sensitivity of Audio Conditioning in Speech-Driven Video Diffusion
+# SpeechVideo-Q
 
-The earlier title is retired; this work continues as SpeechVideo-Q.
+*Quantization Sensitivity of Audio Conditioning in Speech-Driven Video Diffusion*
 
-SpeechVideo-Q studies how weight quantization affects audio conditioning in speech-driven video diffusion. The study is in progress.
+Does 4-bit weight quantization weaken a video diffusion model’s response to speech? We’re testing whether keeping audio-conditioning layers at higher precision preserves lip sync under the same weight-memory budget.
 
-- [Code](../code/) contains the earlier synthetic prototype and instructions for running its smoke tests.
-- [Results](../results/) contains prototype outputs and logs.
-- [Legacy figures](legacy-figures/) are illustrations and figures from the earlier draft. They are historical material.
-- [MIT license](LICENSE).
+## Repository
+
+| Folder | Contents |
+| --- | --- |
+| [`code/`](../code/) | Prototype code and instructions for running synthetic smoke tests |
+| [`results/`](../results/) | Prototype outputs and smoke-test logs |
+| [`docs/`](.) | Project documentation and [archived figures](legacy-figures/) |
+
+**Status:** The speech-driven evaluation is in progress. The current outputs are from the synthetic prototype.
+
+[MIT license](LICENSE)
