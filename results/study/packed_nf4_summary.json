@@ -1,0 +1,38 @@
+{
+  "bf16": {
+    "end_to_end_seconds": {
+      "median": 141.20306804549182,
+      "min": 141.139029974991,
+      "max": 141.28081169200595
+    },
+    "peak_allocated_bytes": {
+      "median": 53112179712.0,
+      "min": 53112062976,
+      "max": 53112179712
+    },
+    "peak_reserved_bytes": {
+      "median": 57004785664.0,
+      "min": 57004785664,
+      "max": 57023660032
+    },
+    "unscored_clips": 0
+  },
+  "q4": {
+    "end_to_end_seconds": {
+      "median": 144.26096333746682,
+      "min": 144.184883059992,
+      "max": 144.36892190400977
+    },
+    "peak_allocated_bytes": {
+      "median": 29792879104.0,
+      "min": 29792762368,
+      "max": 29792879104
+    },
+    "peak_reserved_bytes": {
+      "median": 34468790272.0,
+      "min": 34468790272,
+      "max": 34487664640
+    },
+    "unscored_clips": 0
+  }
+}

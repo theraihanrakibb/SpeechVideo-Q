@@ -1,0 +1,19 @@
+{
+  "nibble_decode_exact": true,
+  "codec_storage_verified": true,
+  "checks_projection_against_unpacked_weight": true,
+  "max_projection_absolute_error": 0.00390625,
+  "inventory": {
+    "layer": "0",
+    "shape": [
+      4,
+      128
+    ],
+    "bf16_bytes": 1024,
+    "packed_bytes": 256,
+    "metadata_bytes": 96
+  },
+  "torch": "2.14.1+cu130",
+  "bitsandbytes": "0.50.2",
+  "gpu": "NVIDIA H20-3e"
+}

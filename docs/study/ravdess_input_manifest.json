@@ -1,0 +1,162 @@
+[
+  {
+    "actor": "05",
+    "clip": "01-01-01-01-01-01-05.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_05.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "150fd212676fd757237a1ff4291b4fd9eed6315a171e279d716c7634418093d8"
+  },
+  {
+    "actor": "06",
+    "clip": "01-01-01-01-02-01-06.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_06.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "d66c9cfc474768a536b035f81fbf205a6bb27ddfa059504b484015ba914b16e1"
+  },
+  {
+    "actor": "07",
+    "clip": "01-01-01-01-01-01-07.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_07.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "c8b855ef5319707af7040196112abebc47ef473cd3a138481a692cb8ee64537b"
+  },
+  {
+    "actor": "08",
+    "clip": "01-01-01-01-02-01-08.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_08.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "b5e4edacdf3d7a35f6baf7be6001ef32f8163c0344f5b584a906245230250375"
+  },
+  {
+    "actor": "09",
+    "clip": "01-01-01-01-01-01-09.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_09.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "0088a5e063e29a308574a542ea76e3c05e6d154d84700864cc70f456d4f02e46"
+  },
+  {
+    "actor": "10",
+    "clip": "01-01-01-01-02-01-10.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_10.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "aa4607bdae49403ffebc98727bc2d4fb2508178793ab5b8659870b199e62567e"
+  },
+  {
+    "actor": "11",
+    "clip": "01-01-01-01-01-01-11.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_11.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "c7d41f64b99e64019b52cbb3d94dba91257045a5b536cbe0d46427299bc529d9"
+  },
+  {
+    "actor": "12",
+    "clip": "01-01-01-01-02-01-12.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_12.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "b77d60695523c9b24578de92d0f03d8ff19e60c4b35fc05d49bc8a438a6d68a6"
+  },
+  {
+    "actor": "13",
+    "clip": "01-01-01-01-01-01-13.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_13.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "20b18b7581e3e9b0a95fca1e6dc921f4e908ca58ee390c79311a0a41728adace"
+  },
+  {
+    "actor": "14",
+    "clip": "01-01-01-01-02-01-14.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_14.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "399b4913bd6cb281ca75a66168686d732ea3d96ac2b55ef13f35257a2af09397"
+  },
+  {
+    "actor": "15",
+    "clip": "01-01-01-01-01-01-15.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_15.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "d0cb3e3376b3c8b2ae0c1fcd4bf24bca0d4988d25f27c782845ddaa8e052a283"
+  },
+  {
+    "actor": "16",
+    "clip": "01-01-01-01-02-01-16.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_16.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "8682fc233343751062b93a6bf6e4fff49d1cf41e0e64af423e26f9202e3f1262"
+  },
+  {
+    "actor": "17",
+    "clip": "01-01-01-01-01-01-17.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_17.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "28912cc5e00cd8a9965e6e67c4ac5434eec8db3fc5e7070d6948c8f7130af711"
+  },
+  {
+    "actor": "18",
+    "clip": "01-01-01-01-02-01-18.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_18.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "a0c5fb7ad05232f2777b55f8d62163e3122913accf4e1cc836f9fb66f570bb7c"
+  },
+  {
+    "actor": "19",
+    "clip": "01-01-01-01-01-01-19.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_19.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "db90e34201d5dc6d34bc6aadaf8cae28f1a7bc1ad3edb21310cac62733e8218e"
+  },
+  {
+    "actor": "20",
+    "clip": "01-01-01-01-02-01-20.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_20.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "aec18c00598b62165d76be2fb7ef1a39b16bc2bc4ddb027587c7b45c7039d521"
+  },
+  {
+    "actor": "21",
+    "clip": "01-01-01-01-01-01-21.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_21.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "aa2ed1a4b1065be01f46b93172055c478c696f293db412be27fed1938a0f7638"
+  },
+  {
+    "actor": "22",
+    "clip": "01-01-01-01-02-01-22.mp4",
+    "source": "RAVDESS (audEERING ravdess-videos mirror, media version 1.0.0)",
+    "url": "https://audb-public.s3.eu-north-1.amazonaws.com/ravdess-videos/media/1.0.0/spech-actor_22.zip",
+    "member": "speech/actor_22/01-01-01-01-02-01-22.mp4",
+    "sha256": "1ffa5d43f12e21e82c6b1c6eebaf44ce4350a8ea8a304a6ed5ee859c8bf6735b"
+  },
+  {
+    "actor": "23",
+    "clip": "01-01-01-01-01-01-23.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_23.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "3fa00efb86a2093cf701479a972810fa5b9397b2f4ebdc7979a4d92ee6ea4c47"
+  },
+  {
+    "actor": "24",
+    "clip": "01-01-01-01-02-01-24.mp4",
+    "source": "RAVDESS Zenodo 1188976 (mirrored archive)",
+    "url": "https://hf-mirror.com/datasets/HoangPhuc7679/RAVDESS/resolve/main/Video_Speech_Actor_24.zip",
+    "mirror_revision": "e3f099809547495f7f3861e7aa3e642edd680534",
+    "sha256": "731709a5b8aa532b3a54a3a34d23ee28ce682f17031c14fe62765731e93fdba5"
+  }
+]

@@ -1,0 +1,951 @@
+{
+  "summary": {
+    "bf16": {
+      "scored": 20,
+      "frame_counts": [
+        45
+      ],
+      "dimensions": [
+        [
+          832,
+          448
+        ]
+      ],
+      "median_ssim": null
+    },
+    "uniform4": {
+      "scored": 20,
+      "frame_counts": [
+        45
+      ],
+      "dimensions": [
+        [
+          832,
+          448
+        ]
+      ],
+      "median_ssim": 0.9895305
+    },
+    "audio_bf16": {
+      "scored": 20,
+      "frame_counts": [
+        45
+      ],
+      "dimensions": [
+        [
+          832,
+          448
+        ]
+      ],
+      "median_ssim": 0.989502
+    },
+    "control_bf16": {
+      "scored": 20,
+      "frame_counts": [
+        45
+      ],
+      "dimensions": [
+        [
+          832,
+          448
+        ]
+      ],
+      "median_ssim": 0.9901745
+    },
+    "ranked_bf16": {
+      "scored": 20,
+      "frame_counts": [
+        45
+      ],
+      "dimensions": [
+        [
+          832,
+          448
+        ]
+      ],
+      "median_ssim": 0.989708
+    }
+  },
+  "per_actor": [
+    {
+      "actor": "05",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "05",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989141
+    },
+    {
+      "actor": "05",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989255
+    },
+    {
+      "actor": "05",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.988766
+    },
+    {
+      "actor": "05",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.98909
+    },
+    {
+      "actor": "06",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "06",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989764
+    },
+    {
+      "actor": "06",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989676
+    },
+    {
+      "actor": "06",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990263
+    },
+    {
+      "actor": "06",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990169
+    },
+    {
+      "actor": "07",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "07",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.969344
+    },
+    {
+      "actor": "07",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.972061
+    },
+    {
+      "actor": "07",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.969137
+    },
+    {
+      "actor": "07",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.969833
+    },
+    {
+      "actor": "08",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "08",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989297
+    },
+    {
+      "actor": "08",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989328
+    },
+    {
+      "actor": "08",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990222
+    },
+    {
+      "actor": "08",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989282
+    },
+    {
+      "actor": "09",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "09",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.987928
+    },
+    {
+      "actor": "09",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.987652
+    },
+    {
+      "actor": "09",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.988142
+    },
+    {
+      "actor": "09",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.987566
+    },
+    {
+      "actor": "10",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "10",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991401
+    },
+    {
+      "actor": "10",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991497
+    },
+    {
+      "actor": "10",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991346
+    },
+    {
+      "actor": "10",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991422
+    },
+    {
+      "actor": "11",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "11",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.983638
+    },
+    {
+      "actor": "11",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.984768
+    },
+    {
+      "actor": "11",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986313
+    },
+    {
+      "actor": "11",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.983112
+    },
+    {
+      "actor": "12",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "12",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.984023
+    },
+    {
+      "actor": "12",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.983997
+    },
+    {
+      "actor": "12",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.984496
+    },
+    {
+      "actor": "12",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.984242
+    },
+    {
+      "actor": "13",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "13",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991637
+    },
+    {
+      "actor": "13",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991623
+    },
+    {
+      "actor": "13",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991596
+    },
+    {
+      "actor": "13",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991597
+    },
+    {
+      "actor": "14",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "14",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.987003
+    },
+    {
+      "actor": "14",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.987181
+    },
+    {
+      "actor": "14",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.987491
+    },
+    {
+      "actor": "14",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.987041
+    },
+    {
+      "actor": "15",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "15",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986137
+    },
+    {
+      "actor": "15",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986625
+    },
+    {
+      "actor": "15",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.985355
+    },
+    {
+      "actor": "15",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986703
+    },
+    {
+      "actor": "16",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "16",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.993495
+    },
+    {
+      "actor": "16",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.99329
+    },
+    {
+      "actor": "16",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.993388
+    },
+    {
+      "actor": "16",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.993379
+    },
+    {
+      "actor": "17",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "17",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986618
+    },
+    {
+      "actor": "17",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986785
+    },
+    {
+      "actor": "17",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986792
+    },
+    {
+      "actor": "17",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986793
+    },
+    {
+      "actor": "18",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "18",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.99097
+    },
+    {
+      "actor": "18",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990802
+    },
+    {
+      "actor": "18",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990996
+    },
+    {
+      "actor": "18",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990876
+    },
+    {
+      "actor": "19",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "19",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.99054
+    },
+    {
+      "actor": "19",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990555
+    },
+    {
+      "actor": "19",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990466
+    },
+    {
+      "actor": "19",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990495
+    },
+    {
+      "actor": "20",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "20",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.994033
+    },
+    {
+      "actor": "20",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.993981
+    },
+    {
+      "actor": "20",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.993824
+    },
+    {
+      "actor": "20",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.994016
+    },
+    {
+      "actor": "21",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "21",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.993872
+    },
+    {
+      "actor": "21",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.993928
+    },
+    {
+      "actor": "21",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.994123
+    },
+    {
+      "actor": "21",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.99392
+    },
+    {
+      "actor": "22",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "22",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991441
+    },
+    {
+      "actor": "22",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991482
+    },
+    {
+      "actor": "22",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991519
+    },
+    {
+      "actor": "22",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.991368
+    },
+    {
+      "actor": "23",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "23",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986955
+    },
+    {
+      "actor": "23",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986683
+    },
+    {
+      "actor": "23",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986266
+    },
+    {
+      "actor": "23",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.986579
+    },
+    {
+      "actor": "24",
+      "mode": "bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16"
+    },
+    {
+      "actor": "24",
+      "mode": "uniform4",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990082
+    },
+    {
+      "actor": "24",
+      "mode": "audio_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.989954
+    },
+    {
+      "actor": "24",
+      "mode": "control_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990127
+    },
+    {
+      "actor": "24",
+      "mode": "ranked_bf16",
+      "width": 832,
+      "height": 448,
+      "nb_frames": 45,
+      "time_base": "1/16",
+      "paired_ssim_vs_bf16": 0.990134
+    }
+  ]
+}

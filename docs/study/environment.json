@@ -1,0 +1,13 @@
+{
+  "gpu": "NVIDIA H20-3e",
+  "gpu_driver": "580.95.05",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "bitsandbytes": "0.50.2",
+  "size": "832*480",
+  "steps": 8,
+  "inference_frames": 48,
+  "source_revision": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+  "model_manifest_sha256": "1423435a22e510cf893935a425c492669d7ddf3b48c9d6d3c73d1f6d11bb2438",
+  "benchmark_sha256": "ae7c665c64516c41aeea0eb8c06a5f56f730e516377fcbc0b6f9467ff9ecc4d3"
+}
